@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 2 Gallery Minimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* UI/UX Pro Max: style "Minimalism & Swiss Style" · palette "Home Decoration & Interior Design" · type "Luxury Serif" */
+:root{
+  --bg:#FFFFFF;
+  --muted:#F6F6F6;      /* plugin muted */
+  --border:#EEEDED;     /* plugin border */
+  --fg:#0F172A;         /* plugin foreground */
+  --primary:#78716C;    /* plugin primary, warm grey */
+  --secondary:#A8A29E;  /* plugin secondary, decorative only */
+  --accent:#D97706;     /* plugin accent, amber gold (black text) */
+  --text-2:#57534E;     /* darker step of primary for small text, AA */
+  --serif:"Cormorant",Georgia,serif;
+  --sans:"Montserrat",system-ui,sans-serif;
+  --gut:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.25,.6,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+
+/* header: centered luxury masthead */
+header{border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:10}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.mast .left{font-size:13px;color:var(--text-2)}
+.logo{font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:.01em}
+.tools{display:flex;justify-content:flex-end;gap:22px;font-size:13.5px}
+.tools a:hover{color:var(--primary)}
+nav.cats{display:flex;justify-content:center;gap:40px;height:46px;align-items:center;font-size:13.5px;letter-spacing:.04em}
+nav.cats a{color:var(--text-2);transition:color .2s}
+nav.cats a:hover{color:var(--fg)}
+
+/* hero */
+.hero{text-align:center;padding:clamp(56px,8vw,110px) 0 clamp(40px,5vw,64px)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,6.4rem);line-height:.98;letter-spacing:-.01em}
+.hero p{max-width:34em;margin:24px auto 0;color:var(--text-2)}
+.hero .ctas{margin-top:34px;display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 34px;background:var(--fg);color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.06em;transition:background .25s}
+.btn:hover{background:var(--primary)}
+.link{font-size:13.5px;font-weight:500;letter-spacing:.06em;border-bottom:1px solid var(--fg);padding-bottom:3px}
+.hero-img{aspect-ratio:21/9;overflow:hidden;background:var(--muted)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:fade 1.6s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+
+/* category word list with hover image preview (signature effect) */
+.words{padding:clamp(80px,10vw,140px) 0;text-align:center;position:relative}
+.words h2{font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:28px;letter-spacing:.04em}
+.words ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.words li a{font-family:var(--serif);font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.1;color:var(--secondary);transition:color .25s;position:relative;z-index:2}
+.words li a:hover,.words li a:focus-visible{color:var(--fg)}
+.words li a sup{font-family:var(--sans);font-size:13px;color:var(--text-2);margin-left:10px;vertical-align:top;position:relative;top:1.2em}
+.peek{position:fixed;width:220px;aspect-ratio:33/43;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .25s,transform .25s var(--ease);z-index:1}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+/* products */
+.products{padding-bottom:clamp(80px,10vw,140px)}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px;gap:16px;flex-wrap:wrap}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 28px}
+.item .ph{display:block;position:relative;aspect-ratio:4/5;background:var(--muted);overflow:hidden}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease)}
+.item .ph img+img{opacity:0}
+.item:hover .ph img+img{opacity:1}
+.badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#000;font-size:11.5px;font-weight:600;padding:4px 10px;letter-spacing:.04em;z-index:2}
+.item .info{text-align:center;margin-top:18px}
+.item h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
+.item .meta{font-size:13.5px;color:var(--text-2);margin-top:4px}
+.item .add{margin-top:12px;font-size:12.5px;font-weight:500;letter-spacing:.06em;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s}
+.item .add:hover{border-color:var(--fg)}
+
+/* material story split */
+.story{background:var(--muted)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,7vw,110px);padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+.story figure{aspect-ratio:4/5;overflow:hidden}
+.story figure img{width:100%;height:100%;object-fit:cover}
+.story h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.04}
+.story p{color:var(--text-2);margin:22px 0 32px;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #DDDCDA;margin-bottom:36px}
+.facts div{padding:18px 0 0}
+.facts b{display:block;font-family:var(--serif);font-size:28px;font-weight:500}
+.facts span{font-size:13px;color:var(--text-2)}
+
+/* newsletter + footer */
+.news{text-align:center;padding:clamp(72px,9vw,120px) 0}
+.news h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.4vw,3rem)}
+.news p{color:var(--text-2);margin-top:10px}
+.news form{display:flex;max-width:440px;margin:30px auto 0;border-bottom:1px solid var(--fg)}
+.news label{position:absolute;left:-9999px}
+.news input{flex:1;min-width:0;border:0;font:inherit;padding:14px 4px;outline:none;background:none}
+.news button{font-size:13px;font-weight:600;letter-spacing:.06em;padding:0 8px}
+footer{border-top:1px solid var(--border);padding:36px 0;font-size:13px;color:var(--text-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a:hover{color:var(--fg)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--fg);color:#fff;padding:13px 22px;font-size:13.5px;transition:transform .35s var(--ease);z-index:30;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .mast{grid-template-columns:auto 1fr auto;height:68px}
+  .mast .left{display:none}
+  .logo{font-size:28px;grid-column:1}
+  nav.cats{justify-content:flex-start;overflow-x:auto;gap:28px;padding:0 var(--gut);scrollbar-width:none}
+  nav.cats a{white-space:nowrap}
+  .grid{grid-template-columns:repeat(2,1fr);gap:40px 14px}
+  .story .wrap{grid-template-columns:1fr}
+  .hero-img{aspect-ratio:4/3}
+  .peek{display:none}
+  .words li a{color:var(--fg)}
+}
+@media (max-width:520px){
+  .tools .hide{display:none}
+  .item h3{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="left">Knobs and handles for cabinets, drawers and doors</div>
+    <a href="#" class="logo">Scandi Haus</a>
+    <div class="tools"><a href="#" class="hide">Search</a><a href="#" class="hide">Account</a><a href="#">Bag (<span id="bag">0</span>)</a></div>
+  </div>
+  <nav class="cats" aria-label="Shop">
+    <a href="#">Knobs</a><a href="#">Bar handles</a><a href="#">Pull handles</a><a href="#">Concealed</a><a href="#">Collections</a><a href="#">Catalog</a><a href="#">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Quiet hardware<br>for considered homes</h1>
+    <p>Knobs and handles in brass, alloy, acrylic, leather and steel. Chosen one piece at a time, from ₱180.</p>
+    <div class="ctas"><a class="btn" href="#products">Shop the collection</a><a class="link" href="#cats">Browse by type</a></div>
+  </section>
+  <div class="wrap"><div class="hero-img"><img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Harper.jpeg" alt="Kitchen fitted with Harper bar handles"></div></div>
+
+  <section class="words wrap" id="cats">
+    <h2>Shop by type</h2>
+    <ul>
+      <li><a href="#" data-img="2020/05/NAVA-SB-1">Knobs<sup>from ₱210</sup></a></li>
+      <li><a href="#" data-img="2022/06/HARPER7">Bar handles<sup>from ₱180</sup></a></li>
+      <li><a href="#" data-img="2024/06/BOSTON-GOLD">Pull handles<sup>from ₱420</sup></a></li>
+      <li><a href="#" data-img="2021/11/AVA3-1">Concealed<sup>from ₱340</sup></a></li>
+    </ul>
+    <div class="peek" id="peek" aria-hidden="true"><img src="https://www.scandihausph.com/wp-content/uploads/2020/05/NAVA-SB-1-330x430.jpg" alt=""></div>
+  </section>
+
+  <section class="products wrap" id="products">
+    <div class="head"><h2>Most loved</h2><a class="link" href="#">View all products</a></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <figure><img src="https://www.scandihausph.com/wp-content/uploads/2020/09/DSC04871-scaled.jpg" alt="Brass knobs arranged on a marble tray"></figure>
+      <div>
+        <h2>Solid brass,<br>made to be touched</h2>
+        <p>Brass gets warmer with use. Fingers polish the edges and the surface darkens softly in between, so every handle ends up looking a little different.</p>
+        <div class="facts">
+          <div><b>5</b><span>materials</span></div>
+          <div><b>8–26</b><span>cm bar lengths</span></div>
+          <div><b>₱180</b><span>starting price</span></div>
+        </div>
+        <a class="btn" href="#">Shop solid brass</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="news wrap">
+    <h2>New pieces, once a month</h2>
+    <p>Restocks and new finishes, before they reach the shop.</p>
+    <form onsubmit="event.preventDefault();toast('Subscribed. See you next month.')">
+      <label for="em">Email address</label>
+      <input id="em" type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Scandi Haus Philippines</span><nav><a href="#">Order form</a><a href="#">Contact</a><a href="#">Media</a><a href="#">Instagram</a><a href="#">Facebook</a></nav></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const U='https://www.scandihausph.com/wp-content/uploads/', img=k=>U+k+'-330x430.jpg';
+const P=[
+ {n:'Nava Knob',s:'Brushed brass, 28 mm',p:210,a:'2020/05/NAVA-SB-1',b:'2020/05/NAVA-4'},
+ {n:'Harper Bar',s:'Solid brass, 26 cm',p:860,a:'2022/06/HARPER7',b:'2022/04/HARPER2',new:1},
+ {n:'Ori Knob',s:'Brass',p:250,a:'2024/07/ORI-2',b:'2024/07/ORI-1'},
+ {n:'Levi Bar',s:'14 cm',p:590,a:'2024/06/LEVI-BAR-4',b:'2024/07/LEVI'},
+ {n:'Pineapple Knob',s:'Brass',p:350,a:'2023/02/IMG_2282',b:'2023/02/DSC08084'},
+ {n:'Archie Bar',s:'Grey acrylic, 18 cm',p:300,a:'2024/07/ARCHIE-18',b:'2024/07/ARCHIE-GREY1'},
+];
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+document.getElementById('grid').innerHTML=P.map(p=>`
+ <article class="item">
+  <a href="#" class="ph">${p.new?'<span class="badge">New</span>':''}<img src="${img(p.a)}" alt="${p.n}, ${p.s}" loading="lazy"><img src="${img(p.b)}" alt="" loading="lazy"></a>
+  <div class="info"><h3>${p.n}</h3><div class="meta">${p.s} &nbsp;/&nbsp; ${peso(p.p)}</div><button class="add" data-n="${p.n}">Add to bag</button></div>
+ </article>`).join('');
+let bag=0,tt;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;bag++;document.getElementById('bag').textContent=bag;toast(b.dataset.n+' added to your bag')});
+/* hover peek */
+const peek=document.getElementById('peek'),pi=peek.querySelector('img');
+document.querySelectorAll('.words a').forEach(a=>{
+  a.addEventListener('mouseenter',()=>{pi.src=img(a.dataset.img);peek.classList.add('on')});
+  a.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+  a.addEventListener('mousemove',e=>{peek.style.left=(e.clientX+150)+'px';peek.style.top=e.clientY+'px'});
+});
+</script>
+</body>
+</html>

@@ -154,6 +154,12 @@
       min-height: 200px; padding: 24px;
       font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
     }
+    /* a client site still being built: dashed frame, no link */
+    .work-soon { border: 2px dashed var(--dim); background: transparent; box-shadow: none; }
+    .work-soon .work-bar { border-bottom: 2px dashed var(--dim); }
+    .work-soon .work-empty-body { flex: 1; text-align: center; }
+    .work-soon .soon-title { font-family: var(--font); font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+    .chip--soon { border: 1px dashed var(--muted); color: var(--muted); }
     .load-bar { width: min(220px, 70%); height: 8px; border: 1px solid var(--dim); }
     .load-bar i { display: block; width: 40%; height: 100%; background: var(--accent); }
 
@@ -418,6 +424,24 @@
             </div>
           </a>
           -->
+          <a class="work" href="works/scandihaus-redesign/">
+            <div class="work-bar"><span class="work-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="work-url">hansukun / works / scandihaus-redesign</span><span class="chip chip--here">On this site</span></div>
+            <img class="work-shot" src="assets/works/scandihaus-redesign.png" alt="Scandi Haus redesign: five homepage directions compared side by side" width="1280" height="800" loading="lazy">
+            <div class="work-info">
+              <span class="meta">Brass hardware shop · Redesign mockups · 2026</span>
+              <h3>Scandi Haus Redesign: Five Directions</h3>
+              <p>Five homepage mockups presented to the client, from warm plaster and brass to a bright, photo-led shop window.</p>
+              <div class="work-foot"><div class="tags"><span class="tag">UI/UX</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><span class="go">View mockups →</span></div>
+            </div>
+          </a>
+          <div class="work work-soon">
+            <div class="work-bar"><span class="work-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="work-url">scandihausph.com</span><span class="chip chip--soon">Soon</span></div>
+            <div class="work-empty-body">
+              <span class="load-bar" aria-hidden="true"><i></i></span>
+              <span class="soon-title">New Scandi Haus site</span>
+              <span>Coming soon</span>
+            </div>
+          </div>
           <a class="work" href="works/happy-haus-toys/">
             <div class="work-bar"><span class="work-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="work-url">hansukun / works / happy-haus-toys</span><span class="chip chip--here">On this site</span></div>
             <img class="work-shot" src="assets/works/happy-haus-toys.png" alt="Happy Haus Toys catalog, shop-front first screen" width="1280" height="800" loading="lazy">
