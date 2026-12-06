@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 4 The Lookbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* UI/UX Pro Max: style "Parallax Storytelling" · palette "E-commerce Luxury" · type "Luxury Minimalist" (Bodoni Moda + Jost) */
+:root{
+  --bg:#FAFAF9;       /* plugin background */
+  --ink:#0C0A09;      /* plugin foreground */
+  --primary:#1C1917;  /* plugin primary */
+  --stone:#44403C;    /* plugin secondary */
+  --gold:#A16207;     /* plugin accent (white text 4.9:1) */
+  --gold-text:#8A5306;/* accent darkened for small text on light tints */
+  --line:#D6D3D1;     /* plugin border */
+  --warm:#F1EEE9;     /* chapter tint */
+  --serif:"Bodoni Moda",Didot,Georgia,serif;
+  --sans:"Jost",system-ui,sans-serif;
+  --gut:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 30px;background:var(--primary);color:#fff;font-weight:500;font-size:15px;letter-spacing:.02em;transition:background .3s}
+.btn:hover{background:var(--gold)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--gold);color:#fff}
+.lnk{font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lnk:hover{color:var(--gold-text)}
+
+/* header: transparent over hero, solid after */
+header{position:fixed;inset:0 0 auto 0;z-index:40;height:76px;display:flex;align-items:center;transition:background .35s,color .35s,box-shadow .35s;color:#fff}
+header.solid{background:rgba(250,250,249,.95);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hd{width:100%;padding:0 var(--gut);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd nav{display:flex;gap:28px;font-size:15px}
+.hd nav a{opacity:.92}.hd nav a:hover{opacity:1;color:var(--gold)}
+.logo{font-family:var(--serif);font-size:27px;font-style:italic}
+.tools{display:flex;justify-content:flex-end;gap:24px;font-size:15px}
+.tools a:hover{color:var(--gold)}
+.mmenu{display:none}
+
+/* chapter rail (progress indicator) */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px;list-style:none}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--stone)}
+.rail a span{opacity:0;transform:translateX(6px);transition:all .25s var(--ease);background:var(--bg);padding:2px 8px}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+.rail a i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--stone);transition:all .25s}
+.rail a.on i{background:var(--gold);border-color:var(--gold);transform:scale(1.4)}
+.rail.dark a{color:#fff}.rail.dark a i{border-color:#fff}.rail.dark a span{background:transparent}
+
+/* hero with parallax */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:-12% 0 0 0;will-change:transform}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.35) 0%,rgba(12,10,9,.05) 30%,rgba(12,10,9,.5) 62%,rgba(12,10,9,.78) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 var(--gut) clamp(48px,8vh,96px);width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
+.hero h1{font-size:clamp(3.4rem,9vw,8.6rem);line-height:.92;animation:rise 1.2s .2s var(--ease) both}
+.hero h1 i{font-style:italic}
+.hero p{max-width:30em;margin-top:22px;font-size:19px;opacity:.95;animation:rise 1.2s .45s var(--ease) both}
+.hero .cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;animation:rise 1.2s .7s var(--ease) both}
+.hero .cue i{width:1px;height:56px;background:linear-gradient(#fff,transparent);animation:drip 2s ease-in-out infinite}
+.pictured{position:absolute;right:var(--gut);top:110px;z-index:2;font-size:14px;background:rgba(12,10,9,.35);backdrop-filter:blur(6px);padding:8px 14px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drip{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* chapter scaffold */
+.chapter{position:relative}
+.ch-label{font-size:14px;color:var(--gold-text);font-weight:500;margin-bottom:14px}
+.ch-title{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1}
+
+/* chapter 1: sticky image + scrolling story */
+.c1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:clamp(80px,10vw,140px) var(--gut)}
+.c1 .media{position:sticky;top:96px;align-self:start;width:100%;max-width:calc((100vh - 120px) * .8);justify-self:end}
+.shot{position:relative;aspect-ratio:1440/1800;overflow:hidden;background:var(--warm)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.hot{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.hot>button{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 6px 20px rgba(0,0,0,.25);position:relative}
+.hot>button::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+.pop{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,8px);width:250px;background:#fff;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:all .25s var(--ease)}
+.hot.open .pop{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.hot.open .pop[style*="right"]{transform:translate(0,0)}
+.pop img{width:56px;height:70px;object-fit:cover;flex:none}
+.pop b{font-family:var(--serif);font-weight:500;font-size:18px;display:block;line-height:1.2}
+.pop small{color:var(--stone);font-size:14px}
+.pop .lnk{font-size:14px;display:inline-block;margin-top:4px}
+.story>*+*{margin-top:clamp(56px,9vh,110px)}
+.story p.lede{font-size:clamp(1.2rem,1.6vw,1.45rem);line-height:1.55;color:var(--stone);margin-top:20px;max-width:28em}
+.feat{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;padding-top:28px;border-top:1px solid var(--line)}
+.feat img{aspect-ratio:33/43;object-fit:cover;background:var(--warm)}
+.feat h3{font-size:30px;line-height:1.05}
+.feat p{color:var(--stone);margin:8px 0 14px;font-size:15.5px}
+.feat .buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.feat .pr{font-size:18px;font-weight:500}
+.add{height:44px;padding:0 20px;background:var(--primary);color:#fff;font-size:14.5px;font-weight:500;transition:background .25s}
+.add:hover{background:var(--gold)}
+
+/* chapter 2: pinned horizontal gallery */
+.c2{background:var(--primary);color:#fff;height:320vh}
+.c2 .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.c2 .head{padding:0 var(--gut);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.c2 .ch-label{color:#E3B65C}
+.c2 .head p{max-width:26em;color:#D6D3D1}
+.track{display:flex;gap:24px;padding:0 var(--gut);will-change:transform}
+.slide{flex:none;width:clamp(260px,28vw,400px)}
+.slide .ph{aspect-ratio:33/43;overflow:hidden;background:#292524}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide .cap{display:flex;justify-content:space-between;margin-top:14px;font-size:15.5px}
+.slide .cap b{font-family:var(--serif);font-weight:400;font-size:22px}
+.bar{height:2px;background:rgba(255,255,255,.15);margin:0 var(--gut)}
+.bar i{display:block;height:100%;width:0;background:#E3B65C}
+
+/* chapter 3: full-bleed split */
+.c3{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;background:var(--warm)}
+.c3 .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8vw,120px) var(--gut)}
+.c3 .txt p{color:var(--stone);margin:22px 0 32px;max-width:28em;font-size:18px}
+.c3 .shot{aspect-ratio:auto;height:100%;min-height:560px}
+
+/* chapter 4: stacking material cards */
+.c4{padding:clamp(80px,10vw,140px) var(--gut) 40px}
+.c4 .intro{max-width:40em;margin-bottom:56px}
+.c4 .intro p{color:var(--stone);margin-top:18px;font-size:18px}
+.stack{display:grid;gap:24px}
+.mcard{position:sticky;display:grid;grid-template-columns:1.2fr 1fr;min-height:62vh;background:#fff;box-shadow:0 -20px 40px -30px rgba(12,10,9,.4);border:1px solid var(--line)}
+.mcard:nth-child(1){top:96px}.mcard:nth-child(2){top:112px}.mcard:nth-child(3){top:128px}.mcard:nth-child(4){top:144px}.mcard:nth-child(5){top:160px}
+.mcard .sw{min-height:280px}
+.mcard .tx{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.mcard h3{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1}
+.mcard p{color:var(--stone);max-width:26em}
+.s1{background:radial-gradient(ellipse at 30% 30%,#F5E2AE,#C49A52 45%,#7E5C28)}
+.s2{background:radial-gradient(ellipse at 30% 30%,#55585B,#232527 55%,#111213)}
+.s3{background:linear-gradient(135deg,#FFFFFF,#E3EAEC 40%,#FBFDFD 60%,#D5DEE1)}
+.s4{background:radial-gradient(ellipse at 30% 30%,#C78A5B,#8C5330 55%,#5A321A)}
+.s5{background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 3px),linear-gradient(120deg,#9EA3A6,#E6E8E9 45%,#B4B8BB 70%,#8C9195)}
+
+/* chapter 5: shop the edit */
+.c5{padding:clamp(80px,10vw,140px) var(--gut)}
+.c5 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 22px}
+.item .ph{display:block;position:relative;aspect-ratio:33/43;overflow:hidden;background:var(--warm)}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .5s}
+.item .ph img+img{opacity:0}
+.item:hover .ph img+img{opacity:1}
+.item h3{font-size:21px;margin-top:16px;line-height:1.2}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px;font-size:15px;color:var(--stone)}
+.item .row b{color:var(--ink);font-weight:500}
+.item .add{margin-top:12px;width:100%}
+
+/* close */
+.close{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(100px,14vw,180px) var(--gut)}
+.close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.close::after{content:"";position:absolute;inset:0;background:rgba(12,10,9,.55)}
+.close .in{position:relative;z-index:2;max-width:40em;margin:0 auto}
+.close h2{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02}
+.close p{margin:20px auto 32px;max-width:30em;opacity:.92;font-size:18px}
+.close .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px #fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+footer{padding:48px var(--gut) 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--stone);border-top:1px solid var(--line)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--gold-text)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--primary);color:#fff;padding:14px 22px;font-size:15px;z-index:60;opacity:0;transition:transform .4s var(--ease),opacity .4s;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:1024px){
+  .hd{grid-template-columns:auto 1fr}
+  .hd nav{display:none}
+  .mmenu{display:inline}
+  .rail{display:none}
+  .c1{grid-template-columns:1fr}
+  .c1 .media{position:relative;top:0;max-width:560px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .hero .in{grid-template-columns:1fr}
+  .hero .cue{display:none}
+  .pictured{top:auto;bottom:auto;top:92px}
+  .c2{height:auto}
+  .c2 .pin{position:relative;height:auto;padding:80px 0}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:8px}
+  .slide{scroll-snap-align:start;width:72vw}
+  .bar{display:none}
+  .c3{grid-template-columns:1fr}
+  .c3 .shot{min-height:0;aspect-ratio:1170/1451;order:-1}
+  .mcard{grid-template-columns:1fr;min-height:0}
+  .mcard .sw{min-height:140px}
+  .feat{grid-template-columns:110px 1fr}
+  .grid{gap:32px 14px}
+  .item h3{font-size:18px}
+  .tools .hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero .bg{transform:none!important}
+  .c2{height:auto}.c2 .pin{position:relative;height:auto;padding:80px 0}
+  .track{overflow-x:auto;transform:none!important}
+}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="hd">
+    <nav aria-label="Main"><a href="#ch1">The kitchen</a><a href="#ch2">Up close</a><a href="#ch4">Materials</a><a href="#ch5">Shop</a></nav>
+    <a href="#" class="logo">Scandi Haus</a>
+    <div class="tools"><button class="mmenu" aria-label="Open menu">Menu</button><a href="#" class="hide">Search</a><a href="#" class="hide">Account</a><a href="#">Bag (<span id="bag">0</span>)</a></div>
+  </div>
+</header>
+
+<ol class="rail" id="rail" aria-label="Chapters">
+  <li><a href="#top"><span>Opening</span><i></i></a></li>
+  <li><a href="#ch1"><span>1. The kitchen</span><i></i></a></li>
+  <li><a href="#ch2"><span>2. Up close</span><i></i></a></li>
+  <li><a href="#ch3"><span>3. Soft pink</span><i></i></a></li>
+  <li><a href="#ch4"><span>4. Materials</span><i></i></a></li>
+  <li><a href="#ch5"><span>5. Shop the edit</span><i></i></a></li>
+</ol>
+
+<main>
+  <section class="hero chapter" id="top" data-dark>
+    <div class="bg" id="heroBg"><img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Oslo.jpeg" alt="Bright white kitchen with slim brass bar handles"></div>
+    <span class="pictured">Pictured: Oslo Bar</span>
+    <div class="in">
+      <div><h1>The Kitchen <i>Edit</i></h1><p>Knobs and handles, seen where they belong. Scroll through real homes and shop each piece as you go.</p></div>
+      <a href="#ch1" class="cue">Begin<i></i></a>
+    </div>
+  </section>
+
+  <section class="chapter c1" id="ch1">
+    <div class="media">
+      <div class="shot">
+        <img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Harper.jpeg" alt="White shaker kitchen with brass Harper bar handles on drawers">
+        <div class="hot" style="left:36.4%;top:66%">
+          <button aria-label="Show product: Harper Bar" aria-expanded="false">+</button>
+          <div class="pop"><img src="https://www.scandihausph.com/wp-content/uploads/2022/06/HARPER7-330x430.jpg" alt=""><div><b>Harper Bar</b><small>Solid brass, 26 cm, ₱860</small><br><a href="#" class="lnk">View product</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="story">
+      <div>
+        <div class="ch-label">Chapter 1</div>
+        <h2 class="ch-title">A white kitchen, warmed by brass</h2>
+        <p class="lede">White shaker doors can feel cold on their own. Long brass bars on every drawer bring warmth, and they line up into a calm rhythm across the room.</p>
+      </div>
+      <div class="feat">
+        <img src="https://www.scandihausph.com/wp-content/uploads/2022/06/HARPER7-330x430.jpg" alt="Harper bar handle">
+        <div><h3>Harper Bar</h3><p>Our longest bar, made for wide drawers and tall pantry doors.</p><div class="buy"><span class="pr">₱860</span><button class="add" data-n="Harper Bar">Add to bag</button></div></div>
+      </div>
+      <div class="feat">
+        <img src="https://www.scandihausph.com/wp-content/uploads/2020/05/NAVA-SB-1-330x430.jpg" alt="Nava knob">
+        <div><h3>Pair with Nava Knob</h3><p>A small brushed-brass knob for upper cabinets, so the bars stay the main event.</p><div class="buy"><span class="pr">₱210</span><button class="add" data-n="Nava Knob">Add to bag</button></div></div>
+      </div>
+      <div class="feat">
+        <img src="https://www.scandihausph.com/wp-content/uploads/2024/06/LEVI-BAR-4-330x430.jpg" alt="Levi bar handle">
+        <div><h3>Or a shorter Levi Bar</h3><p>For narrow drawers, at 14 cm or 19 cm.</p><div class="buy"><span class="pr">From ₱590</span><button class="add" data-n="Levi Bar 14 cm">Add to bag</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter c2" id="ch2" data-dark>
+    <div class="pin">
+      <div class="head"><div><div class="ch-label">Chapter 2</div><h2 class="ch-title">Up close</h2></div><p>Every piece is shaped to be touched. Here they are at full size.</p></div>
+      <div class="track" id="track"></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </section>
+
+  <section class="chapter c3" id="ch3">
+    <div class="txt">
+      <div class="ch-label">Chapter 3</div>
+      <h2 class="ch-title">Soft pink tile, warm brass bars</h2>
+      <p>A herringbone splashback and white doors, finished with slim brass bars on every drawer. Tap the hotspot to shop it.</p>
+      <div><a href="#ch5" class="btn">Shop this kitchen</a></div>
+    </div>
+    <div class="shot">
+      <img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Eva.jpeg" alt="Kitchen with pink herringbone tile and brass Eva bar handles">
+      <div class="hot" style="left:82.5%;top:65.3%">
+        <button aria-label="Show product: Eva Bar" aria-expanded="false">+</button>
+        <div class="pop" style="left:auto;right:-10px;transform:translate(0,8px);width:200px"><div><b>Eva Bar</b><small>16 cm</small><br><a href="#" class="lnk">View product</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter c4" id="ch4">
+    <div class="intro"><div class="ch-label">Chapter 4</div><h2 class="ch-title">Five materials</h2><p>Each one changes the feel of a room. Scroll to flip through them.</p></div>
+    <div class="stack">
+      <article class="mcard"><div class="sw s1"></div><div class="tx"><h3>Solid brass</h3><p>Heavy, warm and honest. It slowly deepens in colour as it’s used, and polishes back to bright.</p><a href="#" class="lnk" style="align-self:start">Shop solid brass</a></div></article>
+      <article class="mcard"><div class="sw s2"></div><div class="tx"><h3>Alloy</h3><p>Matte black and grey finishes for crisp, modern contrast on light cabinetry.</p><a href="#" class="lnk" style="align-self:start">Shop alloy</a></div></article>
+      <article class="mcard"><div class="sw s3"></div><div class="tx"><h3>Acrylic</h3><p>Clear and light, with brass ends. Almost disappears on busy doors.</p><a href="#" class="lnk" style="align-self:start">Shop acrylic</a></div></article>
+      <article class="mcard"><div class="sw s4"></div><div class="tx"><h3>Leather</h3><p>Soft, quiet pulls for wardrobes and bedroom furniture.</p><a href="#" class="lnk" style="align-self:start">Shop leather</a></div></article>
+      <article class="mcard"><div class="sw s5"></div><div class="tx"><h3>Steel</h3><p>Brushed stainless that wipes clean. Practical for busy kitchens.</p><a href="#" class="lnk" style="align-self:start">Shop steel</a></div></article>
+    </div>
+  </section>
+
+  <section class="chapter c5" id="ch5">
+    <div class="head"><div><div class="ch-label">Chapter 5</div><h2 class="ch-title">Shop the edit</h2></div><a href="#" class="lnk">View all products</a></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="close" data-dark>
+    <img src="https://www.scandihausph.com/wp-content/uploads/2020/09/DSC04871-scaled.jpg" alt="">
+    <div class="in">
+      <h2>Planning a whole home?</h2>
+      <p>Send us your list of handles and quantities through the order form. We’ll confirm stock and the total before you pay.</p>
+      <div class="ctas"><a href="#" class="btn light">Open the order form</a><a href="#" class="btn ghost">Contact us</a></div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Scandi Haus Philippines</span><nav><a href="#">Catalog</a><a href="#">About</a><a href="#">Media</a><a href="#">Instagram</a><a href="#">Facebook</a></nav></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const U='https://www.scandihausph.com/wp-content/uploads/', img=k=>U+k+'-330x430.jpg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* chapter 2 slides */
+const S=[['Nava Knob','₱210','2020/05/NAVA-4'],['Brio Knob','₱350','2021/05/DSC07913'],['Hexa Bar','₱540','2020/08/HEXA5'],['Pineapple Knob','₱350','2023/02/DSC08084'],['Cosmo Oval Bar','₱680','2023/02/COSMO3'],['Ori Knob','₱250','2024/07/ORI-1'],['Harper Bar','₱860','2022/04/HARPER2']];
+document.getElementById('track').innerHTML=S.map(s=>`<figure class="slide"><div class="ph"><img src="${img(s[2])}" alt="${s[0]} close-up" loading="lazy"></div><figcaption class="cap"><b>${s[0]}</b><span>${s[1]}</span></figcaption></figure>`).join('');
+/* chapter 5 grid */
+const P=[['Harper Bar','26 cm',860,'2022/06/HARPER7','2022/04/HARPER2'],['Nava Knob','28 mm',210,'2020/05/NAVA-SB-1','2020/05/NAVA-4'],['Levi Bar','14 cm',590,'2024/06/LEVI-BAR-4','2024/07/LEVI'],['Ori Knob','Brass',250,'2024/07/ORI-2','2024/07/ORI-1'],['Hexa Bar','16 cm',540,'2023/02/HEXABAR1','2020/08/HEXA5'],['Brio Knob','Hammered',350,'2021/05/DSC07910','2021/05/DSC07913'],['Ava Concealed','18 cm',380,'2021/11/AVA3-1','2023/02/ava-2'],['Boston Pull','Gold',420,'2024/06/BOSTON-GOLD','2024/07/BOSTON-6']];
+document.getElementById('grid').innerHTML=P.map(p=>`<article class="item"><a href="#" class="ph"><img src="${img(p[3])}" alt="${p[0]}, ${p[1]}" loading="lazy"><img src="${img(p[4])}" alt="" loading="lazy"></a><h3>${p[0]}</h3><div class="row"><span>${p[1]}</span><b>₱${p[2]}</b></div><button class="add" data-n="${p[0]}">Add to bag</button></article>`).join('');
+/* hotspots */
+document.querySelectorAll('.hot>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=b.parentElement,o=!h.classList.contains('open');document.querySelectorAll('.hot.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(o){h.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.pop'))document.querySelectorAll('.hot.open').forEach(x=>x.classList.remove('open'))});
+/* bag */
+let n=0,tt;document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;n++;document.getElementById('bag').textContent=n;const t=document.getElementById('toast');t.textContent=b.dataset.n+' added to your bag';t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)});
+/* scroll: header, parallax, pinned gallery, chapter rail */
+const hd=document.getElementById('hd'),bg=document.getElementById('heroBg'),c2=document.getElementById('ch2'),track=document.getElementById('track'),fill=document.getElementById('barFill'),rail=document.getElementById('rail');
+const chapters=[...document.querySelectorAll('.chapter')],links=[...rail.querySelectorAll('a')];
+let tick=false;
+function onScroll(){
+  const y=scrollY,vh=innerHeight;
+  hd.classList.toggle('solid',y>vh*0.7);
+  if(!reduce){bg.style.transform=`translateY(${Math.min(y,vh)*0.3}px)`}
+  const pinned=!reduce&&innerWidth>760;
+  if(pinned){const r=c2.getBoundingClientRect(),total=c2.offsetHeight-vh,p=Math.min(Math.max(-r.top/total,0),1),max=track.scrollWidth-innerWidth;track.style.transform=`translateX(${-p*max}px)`;fill.style.width=(p*100)+'%'}
+  let cur=0;chapters.forEach((c,i)=>{if(c.getBoundingClientRect().top<vh*0.5)cur=i});
+  links.forEach((l,i)=>l.classList.toggle('on',i===cur));
+  rail.classList.toggle('dark',chapters[cur].hasAttribute('data-dark'));
+  tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

@@ -396,6 +396,14 @@ def check_portfolio(name: str) -> list[str]:
         out.append(f"{name}: Works card needs assets/works/happy-haus-toys.png")
     if "Happy Haus Toys" not in page.text:
         out.append(f"{name}: Works card title 'Happy Haus Toys' missing")
+    if "works/scandihaus-redesign/" not in page.hrefs:
+        out.append(f"{name}: Works card must link to works/scandihaus-redesign/")
+    if "assets/works/scandihaus-redesign.png" not in page.srcs:
+        out.append(f"{name}: Works card needs assets/works/scandihaus-redesign.png")
+    if "Scandi Haus Redesign" not in page.text:
+        out.append(f"{name}: Works card title 'Scandi Haus Redesign' missing")
+    if 'class="work work-soon"' not in page.html or "New Scandi Haus site" not in page.text:
+        out.append(f"{name}: the 'New Scandi Haus site · Coming soon' Works box is missing")
     if 'class="work-empty"' in page.html:
         out.append(f"{name}: the empty Works placeholder should be gone")
     return out

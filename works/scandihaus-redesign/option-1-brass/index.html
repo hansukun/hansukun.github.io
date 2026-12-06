@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scandi Haus Homepage Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --plaster:#EDEEEA;   /* cool, slightly green-grey wall */
+  --line:#D6D8D2;
+  --graphite:#26282A;  /* text, buttons */
+  --stone:#585B57;     /* secondary text, AA on plaster */
+  --brass:#876735;     /* aged brass accent, AA with white text */
+  --brass-lt:#D9BE8C;
+  --oak:#8C6A48;
+  --maxw:1320px;
+  --gutter:clamp(16px,4vw,48px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Jost",system-ui,sans-serif;color:var(--graphite);background:var(--white);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;height:52px;padding:0 28px;border-radius:2px;font-weight:500;font-size:15px;letter-spacing:.01em;transition:background .2s,color .2s,border-color .2s}
+.btn-solid{background:var(--graphite);color:var(--white)}
+.btn-solid:hover{background:var(--brass)}
+.btn-line{border:1px solid var(--graphite)}
+.btn-line:hover{background:var(--graphite);color:var(--white)}
+.text-link{font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s}
+.text-link:hover{color:var(--brass)}
+
+/* ---------- announcement + header ---------- */
+.notice{background:var(--graphite);color:#E7E5DF;font-size:13.5px;text-align:center;padding:9px var(--gutter)}
+.notice a{border-bottom:1px solid rgba(255,255,255,.4)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.wordmark{font-weight:600;font-size:24px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px}
+.wordmark span{font-weight:300}
+.wordmark i{display:inline-block;width:3px;height:20px;background:var(--brass);transform:skewX(-14deg) translateY(3px);border-radius:1px}
+nav.main{display:flex;gap:34px;font-size:15.5px}
+nav.main a{position:relative;padding:6px 0}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+nav.main a:hover::after{transform:scaleX(1)}
+.head-tools{display:flex;justify-content:flex-end;gap:6px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;position:relative;transition:background .2s}
+.icon-btn:hover{background:var(--plaster)}
+.icon-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
+.cart-count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--brass);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.menu-btn{display:none}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(820px,calc(100vh - 116px))}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px var(--gutter) 64px max(var(--gutter),calc((100vw - var(--maxw))/2 + var(--gutter)))}
+.hero h1{font-weight:300;font-size:clamp(2.6rem,5.2vw,5.1rem);line-height:1.02;letter-spacing:-.035em;max-width:9.5em}
+.hero p.lede{margin-top:28px;font-size:19px;color:var(--stone);max-width:30em}
+.hero .ctas{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.hero-facts{display:flex;gap:40px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--stone)}
+.hero-facts strong{display:block;font-weight:500;color:var(--graphite);font-size:15.5px}
+.hero-media{position:relative;overflow:hidden;background:var(--plaster)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;animation:reveal 1.4s var(--ease) both}
+@keyframes reveal{from{clip-path:inset(0 0 0 100%);transform:scale(1.08)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+.shown{position:absolute;left:24px;bottom:24px;background:var(--white);padding:14px 18px 14px 14px;display:flex;align-items:center;gap:14px;border-radius:2px;animation:rise .7s .9s var(--ease) both;max-width:calc(100% - 48px)}
+.shown img{width:56px;height:56px;object-fit:cover;animation:none}
+.shown small{display:block;color:var(--stone);font-size:13px}
+.shown b{font-weight:500}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- section scaffolding ---------- */
+section.block{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+.sec-head h2{font-weight:300;font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;letter-spacing:-.025em}
+.sec-head p{color:var(--stone);margin-top:10px;max-width:34em}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{display:block}
+.cat figure{aspect-ratio:4/5;overflow:hidden;background:var(--plaster)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cat:hover img{transform:scale(1.04)}
+.cat .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.cat h3{font-weight:500;font-size:19px}
+.cat span{color:var(--stone);font-size:14.5px}
+
+/* ---------- materials ---------- */
+.materials{background:var(--plaster)}
+.mat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.mat{background:var(--white);padding:18px 18px 22px;display:flex;flex-direction:column;gap:16px;transition:transform .3s var(--ease)}
+.mat:hover{transform:translateY(-4px)}
+.swatch{height:120px;border-radius:2px}
+.sw-brass{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),linear-gradient(120deg,#8E6A35,#D9BE8C 45%,#A8834B 70%,#7A5A2B)}
+.sw-alloy{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(120deg,#2A2C2E,#5A5D60 50%,#2F3134)}
+.sw-acrylic{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(214,226,230,.55) 40%,rgba(255,255,255,.85) 60%,rgba(200,214,220,.6));box-shadow:inset 0 0 0 1px #CBD5D8}
+.sw-leather{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.12),transparent 50%),repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),linear-gradient(135deg,#7B4A2A,#A8673C 55%,#6C3F22)}
+.sw-steel{background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px),linear-gradient(120deg,#9EA3A6,#E3E6E7 45%,#B4B8BB 70%,#8C9195)}
+.mat h3{font-weight:500;font-size:17.5px}
+.mat p{font-size:14.5px;color:var(--stone);line-height:1.45}
+
+/* ---------- products ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;font-size:14.5px;transition:all .2s}
+.tab:hover{border-color:var(--graphite)}
+.tab[aria-pressed="true"]{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 20px}
+.card .media{position:relative}
+.card .ph{display:block;position:relative;aspect-ratio:33/43;overflow:hidden;background:var(--plaster)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.card .ph img.alt{opacity:0}
+.card:hover .ph img.alt{opacity:1}
+.card .add{position:absolute;left:12px;right:12px;bottom:12px;height:46px;background:var(--white);border-radius:2px;font-weight:500;font-size:14.5px;opacity:0;transform:translateY(8px);transition:all .25s var(--ease)}
+.card:hover .add,.card .add:focus-visible{opacity:1;transform:none}
+.card .add:hover{background:var(--graphite);color:#fff}
+.card h3{font-weight:500;font-size:16.5px;margin-top:14px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .price{font-size:16.5px}
+.card .sub{font-size:14px;color:var(--stone)}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.f-brass{background:linear-gradient(135deg,#8E6A35,#D9BE8C,#A8834B)}
+.f-black{background:#2A2B2C}
+.f-grey{background:#8E918F}
+.f-gold{background:linear-gradient(135deg,#B98B3E,#EBCB86)}
+.center{text-align:center;margin-top:56px}
+
+/* ---------- length finder (signature) ---------- */
+.finder{background:var(--plaster)}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
+.finder h2{font-weight:300;font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;letter-spacing:-.025em}
+.finder .intro p{color:var(--stone);margin-top:16px;max-width:28em}
+.finder .tip{margin-top:28px;padding:18px 20px;background:var(--white);font-size:15px;line-height:1.5;border-left:2px solid var(--brass)}
+.ruler-box{background:var(--white);padding:32px clamp(18px,3vw,36px) 28px}
+.readout{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.readout b{font-weight:300;font-size:clamp(3rem,6vw,4.6rem);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.readout span{color:var(--stone)}
+.ruler{position:relative;height:96px}
+.ruler .bar{position:absolute;left:0;top:10px;height:16px;border-radius:8px;background:linear-gradient(180deg,#E2C995,#A8834B 55%,#8E6A35);box-shadow:0 6px 14px -6px rgba(110,80,30,.55);transition:width .6s var(--ease);width:0}
+.ruler .bar::before,.ruler .bar::after{content:"";position:absolute;top:-8px;width:6px;height:32px;border-radius:3px;background:#8E6A35}
+.ruler .bar::before{left:4px}.ruler .bar::after{right:4px}
+.ruler .scale{position:absolute;left:0;right:0;bottom:22px;height:34px;border-top:1px solid var(--graphite);
+  background:
+   repeating-linear-gradient(90deg,var(--graphite) 0 1px,transparent 1px calc(100%/6)) top/100% 26px no-repeat,
+   repeating-linear-gradient(90deg,var(--graphite) 0 1px,transparent 1px calc(100%/30)) top/100% 14px no-repeat,
+   repeating-linear-gradient(90deg,#9A9C98 0 1px,transparent 1px calc(100%/60)) top/100% 8px no-repeat}
+.ruler .nums{position:absolute;left:0;right:0;bottom:0;font-size:12.5px;color:var(--stone)}
+.ruler .nums span{position:absolute;transform:translateX(-50%)}
+.ruler .nums span:first-child{transform:none}
+.ruler .nums span:last-child{transform:translateX(-100%)}
+.ruler .pin{position:absolute;bottom:56px;width:7px;height:7px;border-radius:50%;background:var(--brass);transform:translateX(-50%)}
+.len-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.len-chips .tab{font-variant-numeric:tabular-nums}
+.matches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.match{display:flex;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);transition:border-color .2s}
+.match:hover{border-color:var(--graphite)}
+.match img{width:64px;height:80px;object-fit:cover;background:var(--plaster);flex:none}
+.match b{font-weight:500;display:block;font-size:15.5px;line-height:1.3}
+.match small{color:var(--stone);font-size:14px}
+
+/* ---------- inspiration ---------- */
+.insp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.insp a{position:relative;display:block;overflow:hidden;background:var(--plaster);aspect-ratio:4/5}
+.insp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.insp a:hover img{transform:scale(1.03)}
+.insp .cap{position:absolute;left:20px;bottom:20px;background:var(--white);padding:10px 16px;border-radius:2px;font-size:15px}
+.insp .cap b{font-weight:500}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.story figure{aspect-ratio:4/5;overflow:hidden;background:var(--plaster)}
+.story figure img{width:100%;height:100%;object-fit:cover}
+.story h2{font-weight:300;font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;letter-spacing:-.025em;max-width:12em}
+.story p{color:var(--stone);margin-top:20px;max-width:32em}
+.story ul{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.story li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.story li b{font-weight:500}
+.story li span{color:var(--stone)}
+
+/* ---------- order band ---------- */
+.order-band{background:var(--graphite);color:#EDEDE9}
+.order-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:64px;padding-bottom:64px}
+.order-band h2{font-weight:300;font-size:clamp(1.7rem,2.8vw,2.4rem);letter-spacing:-.02em;line-height:1.15;max-width:22em}
+.order-band p{color:#B5B6B1;margin-top:10px;max-width:38em}
+.order-band .btn-solid{background:var(--brass-lt);color:var(--graphite);flex:none}
+.order-band .btn-solid:hover{background:#fff}
+
+/* ---------- footer ---------- */
+footer{padding:80px 0 36px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot h4{font-weight:500;font-size:19px;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:9px;color:var(--stone)}
+.foot ul a:hover{color:var(--graphite)}
+.news p{color:var(--stone);margin:12px 0 18px;max-width:24em}
+.news form{display:flex;border-bottom:1px solid var(--graphite);max-width:360px}
+.news input{flex:1;border:0;background:none;font:inherit;padding:12px 0;outline:none;min-width:0}
+.news button{font-weight:500;padding:0 12px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--stone);font-size:14px}
+.socials{display:flex;gap:18px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;right:24px;bottom:24px;background:var(--graphite);color:#fff;padding:14px 20px;border-radius:2px;font-size:15px;transform:translateY(120%);opacity:0;transition:all .35s var(--ease);z-index:50;max-width:calc(100vw - 48px)}
+.toast.show{transform:none;opacity:1}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  nav.main{display:none}
+  .menu-btn{display:grid}
+  .head-row{grid-template-columns:auto 1fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .mat-row{grid-template-columns:repeat(3,1fr)}
+  .finder .wrap{grid-template-columns:1fr}
+  .matches{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-media{order:-1;aspect-ratio:4/3}
+  .hero-copy{padding:40px var(--gutter) 56px}
+  .hero-facts{gap:24px;margin-top:44px}
+  .cats{grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:32px 14px}
+  .card .add{opacity:1;transform:none;height:40px;font-size:13.5px;left:8px;right:8px;bottom:8px}
+  .insp{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr}
+  .story li{grid-template-columns:110px 1fr}
+  .sec-head{flex-direction:column;align-items:start}
+  .order-band .wrap{flex-direction:column;align-items:start}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .mat-row{grid-template-columns:repeat(2,1fr);gap:12px}
+  .mat-row .mat:last-child{grid-column:span 2}
+  .swatch{height:84px}
+  .matches{grid-template-columns:1fr}
+  .hero-facts{flex-wrap:wrap}
+  .foot{grid-template-columns:1fr}
+  .head-tools .hide-sm{display:none}
+  .shown{left:12px;bottom:12px;max-width:calc(100% - 24px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">Kitting out a whole kitchen? <a href="#order">Send us your list through the order form</a></div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a href="#" class="wordmark" aria-label="Scandi Haus home">Scandi<i></i><span>Haus</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#shop">Shop all</a>
+      <a href="#categories">Knobs</a>
+      <a href="#categories">Handles</a>
+      <a href="#materials">Collections</a>
+      <a href="#length">Find by length</a>
+      <a href="#story">About</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <button class="icon-btn hide-sm" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      <button class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>The part of the kitchen you touch most.</h1>
+      <p class="lede">Knobs and handles in solid brass, alloy, acrylic, leather and steel for cabinets, drawers and doors. From ₱180.</p>
+      <div class="ctas">
+        <a href="#shop" class="btn btn-solid">Shop handles</a>
+        <a href="#categories" class="btn btn-line">Shop knobs</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>5 materials</strong>Brass to leather</div>
+        <div><strong>8 to 26 cm</strong>Bar lengths</div>
+        <div><strong>Bulk orders</strong>Via order form</div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Oslo.jpeg" alt="White kitchen fitted with slim bar handles">
+      <a href="#shop" class="shown">
+        <img src="https://www.scandihausph.com/wp-content/uploads/2024/06/LEVI-BAR-4-330x430.jpg" alt="">
+        <div><small>In this kitchen</small><b>Oslo Bar</b></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="block" id="categories">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Shop by type</h2></div>
+        <a href="#" class="text-link">View full catalog</a>
+      </div>
+      <div class="cats">
+        <a class="cat" href="#"><figure><img src="https://www.scandihausph.com/wp-content/uploads/2020/05/NAVA-SB-1-330x430.jpg" alt="Brass NAVA knob"></figure><div class="meta"><h3>Knobs</h3><span>From ₱210</span></div></a>
+        <a class="cat" href="#"><figure><img src="https://www.scandihausph.com/wp-content/uploads/2022/06/HARPER7-330x430.jpg" alt="Harper bar handle"></figure><div class="meta"><h3>Bar handles</h3><span>From ₱180</span></div></a>
+        <a class="cat" href="#"><figure><img src="https://www.scandihausph.com/wp-content/uploads/2024/06/BOSTON-GOLD-330x430.jpg" alt="Boston gold pull handle"></figure><div class="meta"><h3>Pull handles</h3><span>From ₱420</span></div></a>
+        <a class="cat" href="#"><figure><img src="https://www.scandihausph.com/wp-content/uploads/2021/11/AVA3-1-330x430.jpg" alt="AVA concealed handle"></figure><div class="meta"><h3>Concealed</h3><span>From ₱340</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="block materials" id="materials">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Choose your material</h2><p>Each collection ages differently. Brass softens into a warm patina; black alloy and steel stay as they are.</p></div>
+      </div>
+      <div class="mat-row">
+        <a class="mat" href="#"><div class="swatch sw-brass"></div><div><h3>Solid brass</h3><p>Weighty, warm, develops patina</p></div></a>
+        <a class="mat" href="#"><div class="swatch sw-alloy"></div><div><h3>Alloy</h3><p>Matte black and grey finishes</p></div></a>
+        <a class="mat" href="#"><div class="swatch sw-acrylic"></div><div><h3>Acrylic</h3><p>Clear, light, catches the light</p></div></a>
+        <a class="mat" href="#"><div class="swatch sw-leather"></div><div><h3>Leather</h3><p>Soft pulls for wardrobes</p></div></a>
+        <a class="mat" href="#"><div class="swatch sw-steel"></div><div><h3>Steel</h3><p>Brushed, easy to clean</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="block" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Customer favourites</h2></div>
+        <div class="tabs" role="group" aria-label="Filter products">
+          <button class="tab" data-f="all" aria-pressed="true">All</button>
+          <button class="tab" data-f="knob" aria-pressed="false">Knobs</button>
+          <button class="tab" data-f="bar" aria-pressed="false">Bar handles</button>
+          <button class="tab" data-f="pull" aria-pressed="false">Pull &amp; concealed</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="center"><a href="#" class="btn btn-line">Shop all products</a></div>
+    </div>
+  </section>
+
+  <!-- LENGTH FINDER -->
+  <section class="block finder" id="length">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Find a handle by length</h2>
+        <p>Pick the length that suits your cabinet door or drawer and see every handle we make in that size.</p>
+        <div class="tip">A rule of thumb: on drawers, choose a bar about a third of the drawer’s width. On tall doors, go longer.</div>
+      </div>
+      <div class="ruler-box">
+        <div class="readout"><b id="lenOut">18</b><span>cm handles</span></div>
+        <div class="ruler" id="ruler" aria-hidden="true">
+          <div class="bar" id="bar"></div>
+          <div class="scale"></div>
+          <div class="nums"></div>
+        </div>
+        <div class="len-chips" id="chips" role="group" aria-label="Choose a length"></div>
+        <div class="matches" id="matches" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSPIRATION -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Fitted in real homes</h2><p>Tap a photo to shop the handle in it.</p></div>
+        <a href="#" class="text-link">See more projects</a>
+      </div>
+      <div class="insp">
+        <a href="#"><img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Harper.jpeg" alt="Kitchen fitted with Harper bar handles"><span class="cap"><b>Harper Bar</b> from ₱860</span></a>
+        <a href="#"><img src="https://www.scandihausph.com/wp-content/uploads/2025/04/Eva.jpeg" alt="Cabinets fitted with Eva bar handles"><span class="cap"><b>Eva Bar</b> 16 cm</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="block" id="story" style="padding-top:0">
+    <div class="wrap story">
+      <figure><img src="https://www.scandihausph.com/wp-content/uploads/2020/09/DSC04871-scaled.jpg" alt="Brass knobs arranged on a marble tray"></figure>
+      <div>
+        <h2>Scandinavian hardware, chosen for Filipino homes.</h2>
+        <p>Scandi Haus started with a simple idea: the smallest pieces of a room change how it feels every day. We pick knobs and handles that are clean in shape, honest in material and made to be used for years.</p>
+        <ul>
+          <li><b>Interior designers</b><span>Request samples and project quantities</span></li>
+          <li><b>Contractors</b><span>Order in bulk through the order form</span></li>
+          <li><b>Homeowners</b><span>Buy a single knob or a full set online</span></li>
+        </ul>
+        <p style="margin-top:28px"><a href="#" class="text-link">Read our story</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER BAND -->
+  <section class="order-band" id="order">
+    <div class="wrap">
+      <div>
+        <h2>Ordering for a whole project?</h2>
+        <p>List the handles and quantities you need. We’ll confirm stock and send you a total before you pay.</p>
+      </div>
+      <a href="#" class="btn btn-solid">Open the order form</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="news">
+        <a href="#" class="wordmark">Scandi<i></i><span>Haus</span></a>
+        <p>New arrivals and restocks, about once a month.</p>
+        <form onsubmit="event.preventDefault();toast('Subscribed. Watch your inbox for new arrivals.')">
+          <label for="em" class="sr" style="position:absolute;left:-9999px">Email address</label>
+          <input id="em" type="email" placeholder="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#">Knobs</a></li><li><a href="#">Bar handles</a></li><li><a href="#">Pull handles</a></li><li><a href="#">Acrylic handles</a></li><li><a href="#">Stainless handles</a></li><li><a href="#">Clearance</a></li></ul></div>
+      <div><h4>Collections</h4><ul><li><a href="#">Solid brass</a></li><li><a href="#">Alloy</a></li><li><a href="#">Acrylic</a></li><li><a href="#">Leather</a></li><li><a href="#">Steel</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Order form</a></li><li><a href="#">Catalog</a></li><li><a href="#">Contact us</a></li><li><a href="#">About</a></li><li><a href="#">Media</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Scandi Haus Philippines</span>
+      <div class="socials"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Email</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const U='https://www.scandihausph.com/wp-content/uploads/';
+const P=[
+ {n:'NAVA Knob',s:'28 mm',p:210,a:'2020/05/NAVA-SB-1',b:'2020/05/NAVA-4',c:'knob',f:['brass']},
+ {n:'ARCHIE Bar',s:'Grey, 18 cm',p:300,a:'2024/07/ARCHIE-18',b:'2024/07/ARCHIE-GREY1',c:'bar',l:18,f:['grey']},
+ {n:'ORI Knob',s:'Brass',p:250,a:'2024/07/ORI-2',b:'2024/07/ORI-1',c:'knob',f:['brass']},
+ {n:'LEVI Bar',s:'14 cm',p:590,a:'2024/06/LEVI-BAR-4',b:'2024/07/LEVI',c:'bar',l:14,f:['brass','black']},
+ {n:'BOSTON Bar Handle',s:'Gold',p:420,a:'2024/06/BOSTON-GOLD',b:'2024/07/BOSTON-6',c:'pull',f:['gold','black']},
+ {n:'LEVI Bar',s:'19 cm',p:640,a:'2024/06/LEVI-BAR-3',b:'2024/06/LEVI-BAR-4',c:'bar',l:19,f:['brass','black']},
+ {n:'PINEAPPLE Knob',s:'Brass',p:350,a:'2023/02/IMG_2282',b:'2023/02/DSC08084',c:'knob',f:['brass']},
+ {n:'Harper Bar',s:'26 cm',p:860,a:'2022/06/HARPER7',b:'2022/04/HARPER2',c:'bar',l:26,f:['brass']},
+ {n:'COSMO Oval Bar',s:'Brass',p:680,a:'2023/02/COSMO1',b:'2023/02/COSMO3',c:'bar',f:['brass']},
+ {n:'AVA Concealed Bar',s:'18 cm',p:380,a:'2021/11/AVA3-1',b:'2023/02/ava-2',c:'pull',l:18,f:['brass']},
+ {n:'CURA Concealed',s:'11.5 cm',p:340,a:'2021/11/CURA1-1',b:'2021/11/CURA4-1',c:'pull',l:11.5,f:['brass']},
+ {n:'BRIO Hammered Knob',s:'Brass',p:350,a:'2021/05/DSC07910',b:'2021/05/DSC07913',c:'knob',f:['brass']},
+ {n:'HEXA Bar',s:'16 cm',p:540,a:'2023/02/HEXABAR1',b:'2020/08/HEXA5',c:'bar',l:16,f:['brass']},
+ {n:'HEXA Bar',s:'26 cm',p:640,a:'2020/08/HEXA5',b:'2023/02/HEXABAR1',c:'bar',l:26,f:['brass']},
+ {n:'ARCHIE Bar',s:'Grey, 8 cm',p:180,a:'2023/02/Snapseed-2',b:'2023/02/ARCHIE2',c:'bar',l:8,f:['grey']},
+ {n:'BOSTON Bar Handle',s:'Black',p:420,a:'2024/06/BOSTON-BLACK',b:'2024/07/BOSTON-5',c:'pull',f:['black','gold']},
+];
+const img=k=>U+k+'-330x430.jpg';
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+const grid=document.getElementById('grid');
+function renderGrid(f){
+  const list=P.filter(p=>f==='all'||p.c===f).slice(0,8);
+  grid.innerHTML=list.map(p=>`
+   <article class="card">
+     <div class="media">
+       <a href="#" class="ph"><img src="${img(p.a)}" alt="${p.n} ${p.s}" loading="lazy"><img class="alt" src="${img(p.b)}" alt="" loading="lazy"></a>
+       <button class="add" data-n="${p.n} ${p.s}">Add to cart</button>
+     </div>
+     <div class="row"><h3>${p.n}</h3><span class="price">${peso(p.p)}</span></div>
+     <div class="sub">${p.s}</div>
+     <div class="dots">${p.f.map(x=>`<i class="f-${x}" title="${x}"></i>`).join('')}</div>
+   </article>`).join('');
+}
+renderGrid('all');
+document.querySelectorAll('#shop .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#shop .tab').forEach(x=>x.setAttribute('aria-pressed',x===t));
+  renderGrid(t.dataset.f);
+}));
+let cart=0;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.add'); if(!b) return;
+  cart++; document.getElementById('cartCount').textContent=cart;
+  toast('Added '+b.dataset.n+' to your cart');
+});
+let tt;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* length finder */
+const MAX=30;
+const lens=[...new Set(P.filter(p=>p.l).map(p=>p.l))].sort((a,b)=>a-b);
+const ruler=document.getElementById('ruler');
+ruler.querySelector('.nums').innerHTML=[0,5,10,15,20,25,30].map(n=>`<span style="left:${n/MAX*100}%">${n}</span>`).join('');
+lens.forEach(l=>{const d=document.createElement('i');d.className='pin';d.style.left=(l/MAX*100)+'%';ruler.appendChild(d)});
+const chips=document.getElementById('chips');
+chips.innerHTML=lens.map(l=>`<button class="tab" data-l="${l}" aria-pressed="false">${l} cm</button>`).join('');
+function pick(l){
+  document.getElementById('bar').style.width=(l/MAX*100)+'%';
+  document.getElementById('lenOut').textContent=l;
+  chips.querySelectorAll('.tab').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.l===l));
+  document.getElementById('matches').innerHTML=P.filter(p=>p.l===l).map(p=>`
+    <a href="#" class="match"><img src="${img(p.a)}" alt=""><div><b>${p.n}</b><small>${p.s} · ${peso(p.p)}</small></div></a>`).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)pick(+b.dataset.l)});
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){pick(18);io.disconnect()}},{threshold:.4});
+io.observe(ruler);
+</script>
+</body>
+</html>

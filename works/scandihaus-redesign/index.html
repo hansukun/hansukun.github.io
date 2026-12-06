@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scandi Haus Redesign: Five Homepage Directions</title>
+<meta name="description" content="Five homepage mockups for the Scandi Haus redesign, a brass hardware shop in the Philippines, compared side by side.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant:wght@400;500&family=Montserrat:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=JetBrains+Mono:wght@400&family=Archivo:wdth,wght@62..125,400..500&family=Figtree:wght@400..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F5;--card:#FFFFFF;--ink:#18181B;--ink-2:#52525B;--line:#E4E4E7;--ok:#15803D;--warn:#B45309}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header.page{padding:48px 0 28px}
+header.page h1{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;letter-spacing:-.02em}
+header.page p{color:var(--ink-2);margin-top:8px;max-width:62em}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.jump a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:14px}
+.jump a:hover{border-color:var(--ink)}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--ink-2);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline}
+.credit{padding:8px 0 40px;font-size:13px;color:var(--ink-2)}
+
+.opt{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:28px;overflow:hidden}
+.opt-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.opt-head h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.opt-head h2 span{color:var(--ink-2);font-weight:400}
+.opt-head p{color:var(--ink-2);margin-top:2px;font-size:14.5px}
+.open{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.open:hover{background:#3F3F46}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:10px;background:#ECFDF5;color:var(--ok);margin-left:8px;vertical-align:3px}
+.body{display:grid;grid-template-columns:300px 1fr;gap:0}
+.shot{border-right:1px solid var(--line);padding:22px 26px;background:#FAFAFA}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.cell{padding:20px 26px;border-bottom:1px solid var(--line)}
+.cols .cell:nth-child(odd){border-right:1px solid var(--line)}
+.cell h3{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:12px}
+.src{font-size:12.5px;color:var(--ink-2);margin-top:10px}
+
+/* wireframe */
+.wf{display:grid;gap:4px}
+.wf div{border-radius:3px;font-size:10.5px;color:#71717A;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px}
+.wf-l{font-size:12.5px;color:var(--ink-2);margin-top:12px}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px}
+.sw i{display:block;height:44px}
+.sw div{padding:6px 8px}
+.sw b{display:block;font-weight:500}
+.sw code{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-2)}
+
+/* type */
+.spec .big{font-size:34px;line-height:1.05}
+.spec .small{margin-top:8px;font-size:14.5px;color:var(--ink-2)}
+.spec .meta{font-size:12.5px;color:var(--ink-2);margin-top:10px}
+
+ul.fx{list-style:none;display:grid;gap:6px;font-size:14.5px}
+ul.fx li{padding-left:16px;position:relative}
+ul.fx li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#A1A1AA}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14.5px}
+.to h4{font-size:13px;font-weight:600;margin-bottom:6px}
+.to .pro h4{color:var(--ok)}
+.to .con h4{color:var(--warn)}
+.to ul{list-style:none;display:grid;gap:6px}
+.to li{padding-left:16px;position:relative}
+.to .pro li::before{content:"+";position:absolute;left:0;color:var(--ok);font-weight:600}
+.to .con li::before{content:"–";position:absolute;left:0;color:var(--warn);font-weight:600}
+.cell.wide{grid-column:1/-1;border-right:0!important}
+.best{font-size:14.5px}
+.best b{font-weight:600}
+
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;margin-bottom:56px}
+table.cmp th,table.cmp td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp th{background:#FAFAFA;font-weight:600;font-size:13px;color:var(--ink-2)}
+table.cmp tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
+h2.sec{font-size:20px;font-weight:600;margin:12px 0 14px}
+
+@media (max-width:980px){.body{grid-template-columns:1fr}.shot{border-right:0;border-bottom:1px solid var(--line)}.wf{max-width:340px}}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.cols .cell:nth-child(odd){border-right:0}.to{grid-template-columns:1fr}.opt-head{padding:18px}.cell,.shot{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="page">
+  <a class="back" href="../../#works">&larr; Back to Hans De Guzman's works</a>
+  <h1>Scandi Haus homepage: five design directions</h1>
+  <p>Five directions for the new Scandi Haus homepage, presented to the client before the build. Option 1 is the first concept; options 2 to 5 try other styles, palettes and font pairings chosen to suit a brass hardware shop. Every mockup uses the real product photos and prices from scandihausph.com and works on desktop and phone.</p>
+  <div class="jump"><a href="#o1">1. Plaster &amp; Brass</a><a href="#o2">2. Gallery Minimal</a><a href="#o3">3. Natural Warmth</a><a href="#o4">4. The Lookbook</a><a href="#o5">5. Shop Window</a><a href="#compare">Side by side</a></div>
+</header>
+
+<!-- OPTION 1 -->
+<section class="opt" id="o1">
+  <div class="opt-head"><div><h2>1. Plaster &amp; Brass <span>/ warm Scandinavian</span><span class="tag">First concept</span></h2><p>Cool plaster white, graphite and aged brass, with a ruler you use to shop by handle length.</p></div><a class="open" href="option-1-brass/index.html">Open mockup</a></div>
+  <div class="body">
+    <div class="shot">
+      <div class="wf" style="grid-template-columns:5fr 7fr">
+        <div style="grid-column:1/-1;height:14px;background:#26282A;color:#ddd">notice</div>
+        <div style="grid-column:1/-1;height:20px;background:#EDEEEA">logo · nav · cart</div>
+        <div style="height:92px;background:#fff;border:1px solid #ddd">headline + CTAs</div><div style="height:92px;background:#D6D8D2">kitchen photo</div>
+        <div style="grid-column:1/-1;height:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:0"><div style="background:#EDEEEA">knobs</div><div style="background:#EDEEEA">bars</div><div style="background:#EDEEEA">pulls</div><div style="background:#EDEEEA">hidden</div></div>
+        <div style="grid-column:1/-1;height:24px;background:#EDEEEA">material swatches</div>
+        <div style="grid-column:1/-1;height:40px;background:#F4F4F5;border:1px solid #ddd">product grid + filters</div>
+        <div style="grid-column:1/-1;height:28px;background:#D9BE8C;color:#3a2a10">length ruler finder</div>
+        <div style="grid-column:1/-1;height:22px;background:#EDEEEA">real homes · story</div>
+        <div style="grid-column:1/-1;height:16px;background:#26282A;color:#ddd">order band · footer</div>
+      </div>
+      <p class="wf-l">Split hero, then sections stacked one per screen, left-aligned.</p>
+    </div>
+    <div class="cols">
+      <div class="cell"><h3>Color palette</h3><div class="pal">
+        <div class="sw"><i style="background:#FFFFFF"></i><div><b>White</b><code>#FFFFFF</code></div></div>
+        <div class="sw"><i style="background:#EDEEEA"></i><div><b>Plaster</b><code>#EDEEEA</code></div></div>
+        <div class="sw"><i style="background:#26282A"></i><div><b>Graphite</b><code>#26282A</code></div></div>
+        <div class="sw"><i style="background:#876735"></i><div><b>Aged brass</b><code>#876735</code></div></div>
+        <div class="sw"><i style="background:#D9BE8C"></i><div><b>Light brass</b><code>#D9BE8C</code></div></div>
+      </div></div>
+      <div class="cell spec"><h3>Typography</h3><div class="big" style="font-family:Jost;font-weight:300;letter-spacing:-.03em">The part you touch most</div><div class="small" style="font-family:Jost">Jost 300 for headings, 400–500 for body and buttons.</div><div class="meta">One font family, close to the Futura the current site uses.</div></div>
+      <div class="cell"><h3>Key UI effects</h3><ul class="fx"><li>Hero photo slides in from the right when the page loads</li><li>Hovering a product swaps in its second photo</li><li>Length ruler: a brass bar grows to the chosen length</li><li>Add to cart updates the cart count and shows a confirmation</li></ul></div>
+      <div class="cell"><h3>Trade-offs</h3><div class="to"><div class="pro"><h4>Strengths</h4><ul><li>Closest to the current brand</li><li>Length finder helps people pick the right size</li><li>Calm and elegant, works for homeowners and designers</li></ul></div><div class="con"><h4>Watch-outs</h4><ul><li>Length finder needs accurate length data on every product</li><li>Less striking than options 3 and 4</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTION 2 -->
+<section class="opt" id="o2">
+  <div class="opt-head"><div><h2>2. Gallery Minimal <span>/ clean minimalist</span></h2><p>Products shown like objects in a gallery: centered, lots of white space, elegant serif headings.</p></div><a class="open" href="option-2-gallery/index.html">Open mockup</a></div>
+  <div class="body">
+    <div class="shot">
+      <div class="wf" style="grid-template-columns:1fr">
+        <div style="height:24px;background:#fff;border:1px solid #ddd">centered logo / nav row below</div>
+        <div style="height:46px;background:#fff;border:1px solid #ddd">centered serif headline + CTA</div>
+        <div style="height:54px;background:#D6D3D1">wide 21:9 kitchen photo</div>
+        <div style="height:50px;background:#fff;border:1px dashed #ccc;font-family:Cormorant;font-size:14px;color:#A8A29E">Knobs<br>Bar handles · Pulls</div>
+        <div style="height:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0"><div style="background:#F6F6F6">product</div><div style="background:#F6F6F6">product</div><div style="background:#F6F6F6">product</div></div>
+        <div style="height:34px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0;background:#F6F6F6"><div style="background:#E7E5E4">photo</div><div>brass story</div></div>
+        <div style="height:18px;background:#fff;border:1px solid #ddd">newsletter</div>
+      </div>
+      <p class="wf-l">Symmetrical and centered. Few sections, lots of breathing room.</p>
+    </div>
+    <div class="cols">
+      <div class="cell"><h3>Color palette</h3><div class="pal">
+        <div class="sw"><i style="background:#FFFFFF"></i><div><b>Background</b><code>#FFFFFF</code></div></div>
+        <div class="sw"><i style="background:#F6F6F6"></i><div><b>Muted</b><code>#F6F6F6</code></div></div>
+        <div class="sw"><i style="background:#0F172A"></i><div><b>Ink</b><code>#0F172A</code></div></div>
+        <div class="sw"><i style="background:#78716C"></i><div><b>Warm grey</b><code>#78716C</code></div></div>
+        <div class="sw"><i style="background:#A8A29E"></i><div><b>Stone</b><code>#A8A29E</code></div></div>
+        <div class="sw"><i style="background:#D97706"></i><div><b>Amber</b><code>#D97706</code></div></div>
+      </div><p class="src">Palette: "Home Decoration &amp; Interior Design". Changed the cream background to white, and darkened the grey for small text.</p></div>
+      <div class="cell spec"><h3>Typography</h3><div class="big" style="font-family:Cormorant;font-weight:400">Quiet hardware for considered homes</div><div class="small" style="font-family:Montserrat">Montserrat for body text, buttons and navigation.</div><div class="meta">Pairing: "Luxury Serif" (Cormorant + Montserrat), made for luxury e-commerce and jewelry.</div></div>
+      <div class="cell"><h3>Key UI effects</h3><ul class="fx"><li>Hovering a category name shows a product photo next to the cursor</li><li>Product photos crossfade on hover</li><li>Hero image fades in once on load</li><li>Subtle 200–250 ms hover changes, no shadows (Minimalism &amp; Swiss style)</li></ul></div>
+      <div class="cell"><h3>Trade-offs</h3><div class="to"><div class="pro"><h4>Strengths</h4><ul><li>Feels the most premium and luxury</li><li>Simplest to build in WooCommerce</li><li>Fast to load: few sections, no heavy effects</li></ul></div><div class="con"><h4>Watch-outs</h4><ul><li>Needs consistent product photos; the current mix of black and white backgrounds will show</li><li>Fewer products visible, so more scrolling to compare</li><li>Serif headings feel less "Scandi" than today's site</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTION 3 -->
+<section class="opt" id="o3">
+  <div class="opt-head"><div><h2>3. Natural Warmth <span>/ earthy, Japandi-inspired</span><span class="tag">New</span></h2><p>Linen, sand and clay tones, arch-shaped photos, and shopping by room. The products feel like natural materials rather than hardware.</p></div><a class="open" href="option-3-nature/index.html">Open mockup</a></div>
+  <div class="body">
+    <div class="shot" style="background:#F5F0E1">
+      <div class="wf" style="grid-template-columns:1fr 1fr">
+        <div style="grid-column:1/-1;height:20px;background:#F5F0E1;border:1px solid #D4C4A8;color:#6B5D50">logo · nav · bag pill</div>
+        <div style="height:92px;background:#F5F0E1;border:1px dashed #D4C4A8;color:#3B2F26;font-family:Lora">Made to be held, <i>every day</i></div><div style="height:92px;background:#D4C4A8;border-radius:60px 60px 6px 6px;color:#3B2F26">arch photo + seal</div>
+        <div style="grid-column:1/-1;height:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:0"><div style="background:#D4C4A8;border-radius:16px 16px 3px 3px">kitchen</div><div style="background:#D4C4A8;border-radius:16px 16px 3px 3px">wardrobe</div><div style="background:#D4C4A8;border-radius:16px 16px 3px 3px">sideboard</div><div style="background:#D4C4A8;border-radius:16px 16px 3px 3px">doors</div></div>
+        <div style="grid-column:1/-1;height:26px;background:#E8DECB;color:#6B5D50">material pebbles</div>
+        <div style="grid-column:1/-1;height:40px;background:#FBF8EF;border:1px solid #E8DECB;border-radius:6px;color:#6B5D50">rounded product cards</div>
+        <div style="grid-column:1/-1;height:28px;background:#3B2F26;color:#F5F0E1;border-radius:8px">how brass ages: 1 → 2 → 3</div>
+        <div style="height:20px;background:#D4C4A8;border-radius:6px;color:#3B2F26">order form</div><div style="height:20px;background:#E8DECB;border-radius:6px;color:#6B5D50">newsletter</div>
+      </div>
+      <p class="wf-l">Soft, rounded shapes throughout. Split hero, then rooms, materials, products and the brass story.</p>
+    </div>
+    <div class="cols">
+      <div class="cell"><h3>Color palette</h3><div class="pal">
+        <div class="sw"><i style="background:#F5F0E1"></i><div><b>Linen</b><code>#F5F0E1</code></div></div>
+        <div class="sw"><i style="background:#D4C4A8"></i><div><b>Sand</b><code>#D4C4A8</code></div></div>
+        <div class="sw"><i style="background:#B5651D"></i><div><b>Warm clay</b><code>#B5651D</code></div></div>
+        <div class="sw"><i style="background:#C67B5C"></i><div><b>Terracotta</b><code>#C67B5C</code></div></div>
+        <div class="sw"><i style="background:#55622F"></i><div><b>Olive</b><code>#55622F</code></div></div>
+        <div class="sw"><i style="background:#3B2F26"></i><div><b>Espresso</b><code>#3B2F26</code></div></div>
+      </div><p class="src">Style and palette: "Nature Distilled", which the plugin recommends for home decor and artisan goods. I deepened the olive and added espresso for text so everything passes contrast.</p></div>
+      <div class="cell spec"><h3>Typography</h3><div class="big" style="font-family:Lora;font-weight:500">Made to be held, <i style="font-weight:400">every day</i></div><div class="small" style="font-family:Raleway">Raleway for body text, buttons and navigation.</div><div class="meta">Pairing: "Wellness Calm" (Lora + Raleway), described as calm, natural and organic.</div></div>
+      <div class="cell"><h3>Key UI effects</h3><ul class="fx"><li>A faint paper-grain texture over the whole page</li><li>Arch-topped photos, with a slow parallax drift on the hero</li><li>Material "pebbles" lift and tilt on hover</li><li>Rounded product cards rise on hover; the add button turns clay and rotates</li></ul></div>
+      <div class="cell"><h3>Trade-offs</h3><div class="to"><div class="pro"><h4>Strengths</h4><ul><li>The warmest, most inviting option; suits homeowners</li><li>Shop by room matches how people actually renovate</li><li>The brass-care story builds trust in solid brass</li></ul></div><div class="con"><h4>Watch-outs</h4><ul><li>Moves away from the current orange-and-white brand</li><li>Needs a good room photo for each category; today there are few dedicated wardrobe or bathroom shots</li><li>Earthy tones can feel rustic if photography is too dark</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTION 4 -->
+<section class="opt" id="o4">
+  <div class="opt-head"><div><h2>4. The Lookbook <span>/ immersive storytelling</span><span class="tag">New</span></h2><p>A full-screen, chapter-by-chapter scroll through real kitchens, where you tap handles in the photos to shop them.</p></div><a class="open" href="option-4-lookbook/index.html">Open mockup</a></div>
+  <div class="body">
+    <div class="shot">
+      <div class="wf" style="grid-template-columns:1fr 1fr">
+        <div style="grid-column:1/-1;height:70px;background:#57534E;color:#fff;font-family:'Bodoni Moda';font-size:15px;justify-content:flex-start;padding-left:8px;align-items:flex-end">The Kitchen <i>Edit</i></div>
+        <div style="height:66px;background:#D6D3D1;position:relative">sticky photo ⊕</div><div style="height:66px;background:#fff;border:1px solid #ddd">story + product cards</div>
+        <div style="grid-column:1/-1;height:32px;background:#1C1917;color:#E3B65C">← pinned close-up gallery →</div>
+        <div style="height:46px;background:#F1EEE9;color:#44403C">chapter text</div><div style="height:46px;background:#D6D3D1">photo ⊕</div>
+        <div style="grid-column:1/-1;height:30px;background:#fff;border:1px solid #ddd;box-shadow:0 -4px 0 #C49A52,0 -8px 0 #232527">stacking material cards</div>
+        <div style="grid-column:1/-1;height:26px;background:#FAFAF9;border:1px solid #ddd">shop the edit grid</div>
+        <div style="grid-column:1/-1;height:18px;background:#44403C;color:#fff">order form CTA</div>
+      </div>
+      <p class="wf-l">Five numbered chapters with a progress rail on the right. Full-bleed and cinematic.</p>
+    </div>
+    <div class="cols">
+      <div class="cell"><h3>Color palette</h3><div class="pal">
+        <div class="sw"><i style="background:#FAFAF9"></i><div><b>Background</b><code>#FAFAF9</code></div></div>
+        <div class="sw"><i style="background:#F1EEE9"></i><div><b>Warm tint</b><code>#F1EEE9</code></div></div>
+        <div class="sw"><i style="background:#1C1917"></i><div><b>Espresso black</b><code>#1C1917</code></div></div>
+        <div class="sw"><i style="background:#44403C"></i><div><b>Stone</b><code>#44403C</code></div></div>
+        <div class="sw"><i style="background:#A16207"></i><div><b>Gold</b><code>#A16207</code></div></div>
+        <div class="sw"><i style="background:#D6D3D1"></i><div><b>Border</b><code>#D6D3D1</code></div></div>
+      </div><p class="src">Palette: "E-commerce Luxury" (premium dark with a gold accent). Style: "Parallax Storytelling", following its scroll-chapter pattern with a progress indicator.</p></div>
+      <div class="cell spec"><h3>Typography</h3><div class="big" style="font-family:'Bodoni Moda';font-weight:400">The Kitchen <i>Edit</i></div><div class="small" style="font-family:Jost">Jost for body text, buttons and navigation.</div><div class="meta">Pairing: "Luxury Minimalist" (Bodoni Moda + Jost). Jost also echoes the Futura on today's site.</div></div>
+      <div class="cell"><h3>Key UI effects</h3><ul class="fx"><li>The hero photo moves slower than the page (parallax); the header turns solid once you scroll past it</li><li>Shoppable hotspots on kitchen photos open a product card</li><li>A pinned gallery scrolls sideways as you scroll down, with a gold progress bar</li><li>Material cards stack on top of each other; a chapter rail tracks where you are</li></ul></div>
+      <div class="cell"><h3>Trade-offs</h3><div class="to"><div class="pro"><h4>Strengths</h4><ul><li>Shows the handles where they belong: in real, finished rooms</li><li>Feels like a premium interiors brand; strong for social and ads</li><li>Hotspots turn inspiration directly into a sale</li></ul></div><div class="con"><h4>Watch-outs</h4><ul><li>Needs a steady supply of good room photos to stay fresh</li><li>Shoppers hunting for one specific handle must scroll further</li><li>Scroll effects need careful testing on older phones (simplified automatically on mobile)</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTION 5 -->
+<section class="opt" id="o5">
+  <div class="opt-head"><div><h2>5. Shop Window <span>/ bright retail, photo-led</span><span class="tag">design-taste-frontend</span></h2><p>A full-screen brass flat-lay with the headline in a white box, then one subject per section: the range, two kitchens, a guided "choosing a handle" walk-through, an orange brand band, close-ups, lengths and an order list.</p></div><a class="open" href="option-5/index.html">Open mockup</a></div>
+  <div class="body">
+    <div class="shot">
+      <div class="wf" style="grid-template-columns:1fr 1fr">
+        <div style="grid-column:1/-1;height:16px;background:#fff;border:1px solid #ddd">Range · Kitchens · Materials · Sizes | Scandi Haus | <span style="background:#f7941d;color:#1f2b4d;padding:0 4px;border-radius:8px;margin-left:4px">Buy handles</span></div>
+        <div style="grid-column:1/-1;height:62px;background:#e9e4dc;justify-content:flex-start;padding-left:6px"><span style="background:#fff;color:#1f2b4d;padding:6px;border-radius:4px;font-family:Archivo">Brass handles<br>for Filipino homes</span></div>
+        <div style="grid-column:1/-1;height:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0"><div style="background:#f4f4f2">knobs</div><div style="background:#f4f4f2">bars</div><div style="background:#f4f4f2">pulls</div></div>
+        <div style="height:30px;background:#ddd">kitchen</div><div style="height:30px;background:#ddd">kitchen</div>
+        <div style="height:40px;background:#fff;border:1px solid #ddd">3 steps (pinned)</div><div style="height:40px;background:#e6e6e6">changing photo</div>
+        <div style="grid-column:1/-1;height:26px;background:#f7941d;color:#1f2b4d">statement, words light up</div>
+        <div style="grid-column:1/-1;height:24px;display:grid;grid-template-columns:5fr 4fr 3fr;gap:3px;padding:0"><div style="background:#ddd">close-up</div><div style="background:#ddd">close-up</div><div style="background:#ddd">close-up</div></div>
+        <div style="height:30px;background:#fff;border:1px solid #ddd">lengths table</div><div style="height:30px;background:#ddd">kitchen</div>
+        <div style="height:30px;background:#fff;border:1px solid #ddd">most ordered</div><div style="height:30px;background:#ddd">product</div>
+        <div style="grid-column:1/-1;height:18px;background:#fff;border:1px solid #ddd">big "Buy handles" button · footer</div>
+      </div>
+      <p class="wf-l">Ten sections, one subject each, left-aligned on a 12-column grid. Pill buttons.</p>
+    </div>
+    <div class="cols">
+      <div class="cell"><h3>Color palette</h3><div class="pal">
+        <div class="sw"><i style="background:#ffffff"></i><div><b>White</b><code>#FFFFFF</code></div></div>
+        <div class="sw"><i style="background:#f4f4f2"></i><div><b>Surface</b><code>#F4F4F2</code></div></div>
+        <div class="sw"><i style="background:#1f2b4d"></i><div><b>Navy ink</b><code>#1F2B4D</code></div></div>
+        <div class="sw"><i style="background:#646b81"></i><div><b>Muted</b><code>#646B81</code></div></div>
+        <div class="sw"><i style="background:#f7941d"></i><div><b>Orange</b><code>#F7941D</code></div></div>
+      </div><p class="src">Dealt by the skill for consumer products ("white-navy-tab"). Its orange matches the Scandi Haus logo; the first palette dealt (sky blue and magenta) clashed with it.</p></div>
+      <div class="cell spec"><h3>Typography</h3><div class="big" style="font-family:Archivo;font-stretch:110%;letter-spacing:-.03em">Brass handles for Filipino homes</div><div class="small" style="font-family:Archivo">Archivo throughout: slightly wide headlines, plain body text.</div><div class="meta">One family, dealt by the skill. Firm and modern, a little technical.</div></div>
+      <div class="cell"><h3>Key UI effects</h3><ul class="fx"><li>The hero's words enter once on load; buttons step on hover and press on click</li><li>"Choosing a handle" holds on screen for two scrolls while its three steps open one by one and the photo beside them changes</li><li>On the orange band the statement turns from half-ink to full ink word by word as you scroll</li><li>The Range menu opens a panel of photo cards; product photos zoom 3% inside their frames on hover</li></ul></div>
+      <div class="cell"><h3>Trade-offs</h3><div class="to"><div class="pro"><h4>Strengths</h4><ul><li>Bright and clear; reads like a modern online shop</li><li>Keeps the brand's own orange</li><li>Guides first-time buyers through choosing</li></ul></div><div class="con"><h4>Watch-outs</h4><ul><li>Archivo is less refined than the serif options</li><li>The orange band is loud next to brass photos</li><li>Long page: ten sections before the footer</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<h2 class="sec" id="compare">Side by side</h2>
+<div class="tbl-wrap">
+<table class="cmp">
+  <thead><tr><th></th><th>1. Plaster &amp; Brass</th><th>2. Gallery Minimal</th><th>3. Natural Warmth</th><th>4. The Lookbook</th><th>5. Shop Window</th></tr></thead>
+  <tbody>
+    <tr><td><b>Mood</b></td><td>Warm, calm, Scandinavian</td><td>Luxury, quiet, gallery</td><td>Earthy, soft, inviting</td><td>Cinematic, premium, inspirational</td><td>Bright, clear, retail</td></tr>
+    <tr><td><b>Best for</b></td><td>Homeowners and designers</td><td>Premium positioning, gifting</td><td>Homeowners renovating room by room</td><td>Inspiration seekers, social and ad traffic</td><td>First-time buyers who need guidance</td></tr>
+    <tr><td><b>Products per screen</b></td><td>Medium</td><td>Low</td><td>Medium</td><td>Low to medium</td><td>Medium</td></tr>
+    <tr><td><b>Photo quality needed</b></td><td>Medium</td><td>High</td><td>Medium (room photos needed)</td><td>High (room photos are the page)</td><td>Medium (one wide hero flat-lay)</td></tr>
+    <tr><td><b>Build effort in WordPress</b></td><td>Medium</td><td>Low</td><td>Medium</td><td>Medium to high</td><td>Medium</td></tr>
+    <tr><td><b>Closeness to current brand</b></td><td>Close</td><td>Moderate</td><td>Moderate</td><td>Close (keeps Jost/Futura feel)</td><td>Close (keeps the orange)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="credit">Built by Hans De Guzman. Mockups only; the live redesign is in progress.</p>
+</div>
+</body>
+</html>
